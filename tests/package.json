@@ -1,0 +1,11 @@
+{
+  "name": "meeting-recorder-tests",
+  "private": true,
+  "description": "Prueba de punta a punta de la extensión de Chrome con una llamada de Meet simulada",
+  "scripts": {
+    "test": "node llamada-meet.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

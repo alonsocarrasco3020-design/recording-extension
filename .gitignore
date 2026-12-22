@@ -1,0 +1,29 @@
+# Personales (no se suben)
+TAREAS.md
+tareas/
+CLAUDE.local.md
+.claude/settings.local.json
+*Backup authentication codes*
+
+# Grabaciones y transcripciones
+*.webm
+*.ogg
+*.mp3
+*.wav
+*.m4a
+transcripcion-*.txt
+
+# Paquetes generados (se rehacen con publicar-*.sh)
+dist/*.zip
+dist/*.xpi
+
+# Estado local de la subida a Firefox (AMO)
+firefox/.amo-upload-uuid
+
+# Herramientas
+node_modules/
+.DS_Store
+.env
+.env.*
+# Captura real: muestra un nombre y el código de una reunión
+dist/captura-real-1280x800.jpg

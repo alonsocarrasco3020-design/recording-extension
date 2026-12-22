@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true"></span><h1>Transcript Saver</h1></div>
+    <span id="pill" class="pill">Listo</span>
+  </header>
+
+  <section class="card context">
+    <span id="platform" class="chip">—</span>
+    <span id="context-text">Buscando reunión…</span>
+  </section>
+
+  <section id="transcript-card" class="card transcript">
+    <div>
+      <strong id="lines">0 líneas</strong>
+      <small id="transcript-note">Al terminar la llamada te preguntará si descargarla</small>
+    </div>
+    <button id="download" type="button" class="secondary">Descargar .txt</button>
+  </section>
+
+  <section id="audio-card" class="card transcript">
+    <div>
+      <strong id="audio-state">Audio: sin grabar</strong>
+      <small id="audio-note">Se graba solo durante la llamada y se guarda al colgar</small>
+    </div>
+    <button id="audio-stop" type="button" class="secondary" disabled>Guardar audio</button>
+  </section>
+
+  <section id="saved-card" class="card saved" hidden>
+    <strong>Transcripciones guardadas</strong>
+    <small>Se guardan solas durante la llamada, aunque cierres la pestaña</small>
+    <ul id="saved-list"></ul>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

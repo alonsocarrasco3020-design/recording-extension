@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Meet falso</title>
+<!-- La prueba sirve esta página en https://meet.google.com/abc-defg-hij para que la extensión la tome por Meet.
+     content.js da la llamada por activa mientras exista un botón "Leave call"; la prueba lo quita para colgar. -->
+<button aria-label="Leave call" id="leave">Salir</button>
+<script>
+// Llamada simulada:
+// - "Los demás" (tono de 440 Hz) llegan por una conexión creada en un iframe. Así escapa del registro de
+//   RTCPeerConnection de page-audio.js, como pasó en la llamada real de Meet. La página los reproduce con <audio>.
+// - "Tu micrófono" (tono de 880 Hz) sale por una conexión normal de la página, que sí queda registrada.
+function tone(ctx, freq) {
+  const osc = ctx.createOscillator();
+  osc.frequency.value = freq;
+  const dest = ctx.createMediaStreamDestination();
+  osc.connect(dest);
+  osc.start();
+  return dest.stream.getAudioTracks()[0];
+}
+
+async function connect(a, b) {
+  a.onicecandidate = (e) => e.candidate && b.addIceCandidate(e.candidate);
+  b.onicecandidate = (e) => e.candidate && a.addIceCandidate(e.candidate);
+  const offer = await a.createOffer();
+  await a.setLocalDescription(offer);
+  await b.setRemoteDescription(offer);
+  const answer = await b.createAnswer();
+  await b.setLocalDescription(answer);
+  await a.setRemoteDescription(answer);
+}
+
+(async () => {
+  const frame = document.createElement('iframe');
+  document.body.append(frame);
+  const W = frame.contentWindow; // Su RTCPeerConnection no tiene el parche de page-audio.js.
+  const actx = new AudioContext();
+
+  // Los demás: servidor -> cliente, las dos conexiones dentro del iframe.
+  const server = new W.RTCPeerConnection();
+  const client = new W.RTCPeerConnection();
+  server.addTrack(tone(actx, 440));
+  client.ontrack = (e) => {
+    const audio = new Audio();
+    audio.srcObject = new MediaStream([e.track]);
+    audio.play().catch(() => {});
+  };
+  await connect(server, client);
+
+  // Tu micrófono: conexión de la página -> servidor (en el iframe).
+  const up = new RTCPeerConnection();
+  const sfu = new W.RTCPeerConnection();
+  up.addTrack(tone(actx, 880));
+  await connect(up, sfu);
+
+  window.READY = true;
+})();
+</script>
