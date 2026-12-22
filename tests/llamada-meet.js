@@ -78,6 +78,9 @@ async function runCall(extDir, outDir) {
       `--disable-extensions-except=${extDir}`,
       `--load-extension=${extDir}`,
       '--autoplay-policy=no-user-gesture-required',
+      // Chromium oculta la IP local de WebRTC tras un nombre .local (mDNS), y no todas las redes lo resuelven.
+      // Sin esto, la conexión simulada puede quedar en "new" y el audio de los demás (440 Hz) no llega.
+      '--disable-features=WebRtcHideLocalIpsWithMdns',
     ],
   });
   try {

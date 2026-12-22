@@ -3,7 +3,8 @@
 # Con --solo-subir, deja el paquete como borrador y no lo envía (sirve para que el panel muestre
 # los cuadros de justificación de permisos nuevos antes de enviar).
 # Con --solo-enviar, no sube nada: envía a revisión el borrador que ya está en la tienda.
-# Las claves OAuth se leen del Llavero de macOS (ver dist/PUBLICAR.md) o de variables de entorno:
+# Las claves OAuth se leen del Llavero de macOS (servicios cws-client-id, cws-client-secret y cws-refresh-token)
+# o de variables de entorno:
 #   CWS_CLIENT_ID, CWS_CLIENT_SECRET, CWS_REFRESH_TOKEN
 # Ficha: https://chromewebstore.google.com/detail/pohpngagedlajcjcpkdjapnfmaddjdgo
 set -euo pipefail
@@ -21,7 +22,7 @@ key() { security find-generic-password -s "$1" -w 2>/dev/null || true; }
 : ${CWS_ITEM_ID:=pohpngagedlajcjcpkdjapnfmaddjdgo}            # ID de la ficha (no es secreto)
 for v in CWS_CLIENT_ID CWS_CLIENT_SECRET CWS_REFRESH_TOKEN CWS_PUBLISHER_ID CWS_ITEM_ID; do
   if [[ -z ${(P)v} ]]; then
-    echo "Falta $v. Ver dist/PUBLICAR.md (Chrome)." >&2
+    echo "Falta $v: guárdala en el Llavero de macOS o defínela como variable de entorno." >&2
     exit 1
   fi
 done

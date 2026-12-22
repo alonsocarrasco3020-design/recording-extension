@@ -29,11 +29,14 @@ cd tests && npm install
 node tests/llamada-meet.js
 ```
 
-Con un argumento prueba otra versión, como carpeta o como ZIP. La 0.7.0 debe fallar:
+Con un argumento prueba otra versión, como carpeta o como ZIP:
 
 ```bash
-node tests/llamada-meet.js dist/meeting-transcript-saver-chrome-0.7.0.zip
+node tests/llamada-meet.js ruta/a/otra-version.zip
 ```
+
+Los ZIP no se suben al repositorio y su historia empieza en la 0.7.1, así que un clon no trae la 0.7.0. Con el
+ZIP de la 0.7.0 la prueba debe fallar; sin ese ZIP, esa comparación no se puede repetir en un clon.
 
 Termina con código 0 si pasó, 1 si falló y 2 si la prueba no pudo correr. El audio descargado queda en una carpeta
 temporal, y la prueba muestra la ruta al final.

@@ -27,3 +27,9 @@ node_modules/
 .env.*
 # Captura real: muestra un nombre y el código de una reunión
 dist/captura-real-1280x800.jpg
+
+# Notas internas de publicación y captura antigua (quedan solo en el disco)
+dist/PUBLICAR.md
+dist/ficha-chrome.md
+dist/textos-ficha.md
+dist/captura-1280x800.png
